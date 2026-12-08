@@ -65,8 +65,7 @@ public class ReporteEPServiceImpl implements ReporteEPService {
 		String path = null;
 
 		// Si es un traslado
-		if (eldto.getCodigoArticulo().equals("TRASLADO1") || eldto.getCodigoArticulo().equals("TRASLADO3")
-				|| eldto.getCodigoArticulo().equals("TRASLADO4")) {
+		if (esEntrega(eldto)) {
 
 			String tipoTarea = "EC".equals(eldto.getTipoActividad()) ? "COMBUSTION"
 					: "EE".equals(eldto.getTipoActividad()) ? "ELECTRICAS" : null;
@@ -99,8 +98,13 @@ public class ReporteEPServiceImpl implements ReporteEPService {
 		case "EC":
 		case "EP":
 			ib = new InformeBuilderEntrega(eldto, informePath);
-			body = bodyMailEntrega;
-			subject = subjectMailEntrega;
+			if (esEntrega(eldto)) {
+				body = bodyMailEntrega;
+				subject = subjectMailEntrega;	
+			} else {
+				body = bodyMail;
+				subject = subjectMail;
+			}
 			break;
 		case "R":
 			ib = new InformeBuilderReparaciones(eldto, informePath);
@@ -127,6 +131,11 @@ public class ReporteEPServiceImpl implements ReporteEPService {
 		}
 
 		return ib.generarReporte();
+	}
+
+	private boolean esEntrega(ActividadReporteDTO eldto) {
+		return eldto.getCodigoArticulo().equals("TRASLADO1") || eldto.getCodigoArticulo().equals("TRASLADO3")
+				|| eldto.getCodigoArticulo().equals("TRASLADO4");
 	}
 
 	@Resource(name = "reporteService")

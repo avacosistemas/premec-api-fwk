@@ -117,7 +117,7 @@ public class IndicadorMensualServiceImpl extends AbstractSapService implements I
 				+ "SUM(CASE WHEN esAusencia = 1 AND chargeable = 'Y' THEN horas ELSE 0 END) AS horasJustificadas, "
 				+ "SUM(CASE WHEN esAusencia = 1 AND chargeable = 'N' THEN horas ELSE 0 END) AS horasInjustificadas "
 				+ "FROM base GROUP BY idEmpleado, empleado "
-				+ "HAVING SUM(CASE WHEN esAusencia = 1 THEN horas ELSE 0 END) > 0), "
+				+ "HAVING SUM(CASE WHEN esAusencia = 1 OR esFeriado = 1 THEN horas ELSE 0 END) > 0), "
 				+ "empleados_pagina AS (SELECT resumen.*, COUNT(*) OVER() AS totalRegistros, "
 				+ "ROW_NUMBER() OVER (ORDER BY ");
 		String orderBy;
